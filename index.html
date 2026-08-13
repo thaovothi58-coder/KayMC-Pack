@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f13">
+<title>KayMC Pack</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0f13;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0d0f13ee;backdrop-filter:blur(14px);z-index:5}.logo{font-size:28px;font-weight:800}.sub{color:#8d93a1;font-size:13px;margin-top:4px}
+.search{margin-top:16px;background:#191c23;border:1px solid #272b35;border-radius:14px;padding:13px 15px;color:white;width:100%;font-size:15px;outline:none}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 18px;position:sticky;top:123px;background:#0d0f13;z-index:4}nav button{border:0;background:#191c23;color:#bbbfc9;padding:9px 13px;border-radius:20px;white-space:nowrap}nav button.active{background:#fff;color:#111}
+main{padding:4px 18px 30px}.section{font-size:20px;font-weight:750;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#171a20;border:1px solid #242832;border-radius:16px;overflow:hidden}.thumb{width:100%;aspect-ratio:1.35;object-fit:cover;background:#222}.info{padding:11px}.name{font-weight:700;font-size:15px}.meta{font-size:12px;color:#9298a5;margin-top:5px}.download{width:100%;margin-top:10px;border:0;border-radius:10px;padding:10px;background:#fff;color:#111;font-weight:700;text-decoration:none;display:block;text-align:center}
+.source{font-size:11px;color:#666d79;margin-top:7px;text-align:center}.empty{color:#8d93a1;text-align:center;padding:45px 10px}footer{text-align:center;color:#666d79;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KayMC Pack</div>
+<div class="sub">Minecraft Bedrock • nguồn cộng đồng</div>
+<input id="search" class="search" placeholder="🔎 Tìm mod, addon, texture...">
+</header>
+<nav id="nav"></nav>
+<main><div class="section">🔥 Addons thật</div><div id="grid" class="grid"></div></main>
+<footer>KayMC Pack • Nội dung được dẫn tới trang tải của creator</footer>
+<script>
+const items=[
+{name:"More Body Actions!",type:"Mods",version:"26.30+",author:"sirob",img:"https://media.forgecdn.net/avatars/thumbnails/758/926/256/256/638103442681201263.png",url:"https://www.curseforge.com/minecraft-bedrock/addons/more-body-actions-cf/files/8271729"},
+{name:"More Body Actions + Pickup & Carry!",type:"Mods",version:"26.30+",author:"sirob",img:"https://media.forgecdn.net/avatars/thumbnails/758/926/256/256/638103442681201263.png",url:"https://www.curseforge.com/minecraft-bedrock/addons/more-body-actions-pickup-carry-cf"},
+{name:"ESP Texture Pack",type:"Texture Packs",version:"26.20+",author:"Mod_MC",img:"https://media.forgecdn.net/avatars/thumbnails/334/282/256/256/637469331321017323.png",url:"https://www.curseforge.com/minecraft-bedrock/addons/esp/files/all"},
+{name:"Verity - Bedrock Edition",type:"Mods",version:"26.30",author:"PnTMC",img:"https://media.forgecdn.net/avatars/thumbnails/1070/359/256/256/638632893785168915.png",url:"https://www.curseforge.com/minecraft-bedrock/search?class=addons&page=1&pageSize=20&sortType=1"}
+];
+const cats=["All","Mods","Shaders","Texture Packs","Maps","Skins"];
+let active="All";const nav=document.getElementById("nav");
+cats.forEach(c=>{let b=document.createElement("button");b.textContent=c;b.onclick=()=>{active=c;render()};nav.appendChild(b)});
+function render(){
+[...nav.children].forEach((b,i)=>b.classList.toggle("active",cats[i]===active));
+let q=document.getElementById("search").value.toLowerCase();
+let list=items.filter(x=>(active==="All"||x.type===active)&&(`${x.name} ${x.author} ${x.type}`.toLowerCase().includes(q)));
+document.getElementById("grid").innerHTML=list.length?list.map(x=>`<article class="card"><img class="thumb" src="${x.img}" onerror="this.style.display='none'" alt=""><div class="info"><div class="name">${x.name}</div><div class="meta">${x.type} • ${x.version}<br>by ${x.author}</div><a class="download" href="${x.url}" target="_blank" rel="noopener">DOWNLOAD</a><div class="source">Nguồn: CurseForge</div></div></article>`).join(""):`<div class="empty">Không tìm thấy 😭</div>`;
+}
+document.getElementById("search").oninput=render;render();
+</script>
+</body>
+</html>
